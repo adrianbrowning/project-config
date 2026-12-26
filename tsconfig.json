@@ -1,6 +1,7 @@
 {
   "extends": "./tsc/bundler/no-dom/app.json",
   "compilerOptions": {
+    "types": ["node"],
     "rewriteRelativeImportExtensions": true,
     "erasableSyntaxOnly": true,
     "moduleResolution": "nodenext",
@@ -14,6 +15,7 @@
     "eslint-plugin.d.ts",
     "eslint.config.style.ts",
     "eslint.config.ts",
+    "eslint.config.native.ts",
     "build.ts",
     "reset.d.ts"
   ],

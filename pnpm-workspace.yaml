@@ -3,6 +3,7 @@ packages:
   - "tests"
 
 overrides:
+  "eslint-plugin-sonarjs>typescript": "6.0.3"
   baseline-browser-mapping: "^2.10.37"
   minimatch: ">=3.1.4"
   flatted: ">=3.4.2"
@@ -24,3 +25,7 @@ strictDepBuilds: true
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+
+peerDependencyRules:
+  allowedVersions:
+    "@typescript-eslint/typescript-estree>@typescript/native": "7.1.2"

@@ -224,8 +224,9 @@ function linkPackage(dir: string): { kept: Array<string>; reason?: string; resul
   const shared = path.posix.relative(dir, SHARED_DIR);
   let changed = false;
 
-  const { kept, scripts } = mergeScripts(manifest.scripts ?? {}, PACKAGE_SCRIPTS, PREVIOUS_PACKAGE_SCRIPTS);
-  if (JSON.stringify(scripts) !== JSON.stringify(manifest.scripts ?? {})) {
+  const existingScripts = (manifest.scripts ?? {}) as Record<string, string>;
+  const { kept, scripts } = mergeScripts(existingScripts, PACKAGE_SCRIPTS, PREVIOUS_PACKAGE_SCRIPTS);
+  if (JSON.stringify(scripts) !== JSON.stringify(existingScripts)) {
     changed = writeIfChanged(manifestFile, toJson({ ...manifest, scripts })) || changed;
   }
 
