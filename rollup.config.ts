@@ -35,8 +35,6 @@ const pkgJSON = z.object({
 export default {
   input: path.join(`src`, "setup.js"),
   preserveEntrySignatures: "exports-only", //"false",
-  ////@ts-expect-error using the false value
-  // preserveEntrySignatures: "false",//"exports-only",//"false",
   output: {
     dir: "dist/setup.js",
     format: "esm",
