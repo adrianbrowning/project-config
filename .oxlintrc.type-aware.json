@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript"],
+  "categories": { "correctness": "off" },
+  "ignorePatterns": ["tests/fixtures/**"],
+  "rules": {
+    "typescript/await-thenable": "error",
+    "typescript/no-deprecated": "warn",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/promise-function-async": "error"
+  }
+}

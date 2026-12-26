@@ -229,7 +229,9 @@ describe("#src package imports", () => {
     const packDir = fs.mkdtempSync(path.join(os.tmpdir(), "gcm-src-imports-pack-"));
     try {
       project.exec(`cd packages/lib && pnpm pack --pack-destination ${packDir}`);
-      const tarball = path.join(packDir, fs.readdirSync(packDir).find(file => file.endsWith(".tgz"))!);
+      const archive = fs.readdirSync(packDir).find(file => file.endsWith(".tgz"));
+      if (!archive) throw new Error("pnpm pack did not produce a tarball");
+      const tarball = path.join(packDir, archive);
       // eslint-disable-next-line sonarjs/no-os-command-from-path -- tar from PATH, like git and pnpm in the test utils
       const files = execFileSync("tar", [ "-tzf", tarball ], { encoding: "utf8" }).split("\n")
         .filter(Boolean)

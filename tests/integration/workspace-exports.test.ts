@@ -43,7 +43,9 @@ function exportTargets(value: unknown): Array<string> {
 
 function packLibrary(project: TestProject, destination: string): { files: Array<string>; tarball: string; } {
   project.exec(`cd ${LIB} && pnpm pack --pack-destination ${destination}`);
-  const tarball = path.join(destination, fs.readdirSync(destination).find(file => file.endsWith(".tgz"))!);
+  const archive = fs.readdirSync(destination).find(file => file.endsWith(".tgz"));
+  if (!archive) throw new Error("pnpm pack did not produce a tarball");
+  const tarball = path.join(destination, archive);
   // eslint-disable-next-line sonarjs/no-os-command-from-path -- tar from PATH, like git and pnpm in the test utils
   const files = execFileSync("tar", [ "-tzf", tarball ], { encoding: "utf8" }).split("\n")
     .filter(Boolean)
