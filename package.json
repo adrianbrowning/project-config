@@ -22,7 +22,8 @@
     "lint:e18e": "pnpm dlx @e18e/cli analyze",
     "bump": "bumpy add",
     "bump:status": "bumpy status",
-    "prepack": "node build.ts"
+    "prepack": "node build.ts",
+    "lint:oxlint": "oxlint --config .oxlintrc.type-aware.json --type-aware src tests"
   },
   "main": "dist/setup.cjs",
   "bin": {
@@ -118,6 +119,8 @@
     "json5": "^2.2.3",
     "knip": "6.44.0",
     "lint-staged": "17.6.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "react": "^19.2.7",
     "rollup": "^4.62.2",
     "rollup-plugin-esbuild": "^6.2.1",

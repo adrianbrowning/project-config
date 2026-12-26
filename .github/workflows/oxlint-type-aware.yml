@@ -1,0 +1,23 @@
+name: Oxlint type-aware pilot
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/oxlint-type-aware.yml
+      - .oxlintrc.type-aware.json
+      - package.json
+      - pnpm-lock.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  oxlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm lint:oxlint
